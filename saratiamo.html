@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per Te 🩵</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg1: #0a0a12;
+    --bg2: #05050a;
+    --bg3: #000000;
+    --accent: #7fd4ff;
+    --shadow: 0 10px 40px rgba(127,212,255,.4);
+}
+
+* { box-sizing:border-box }
+html, body { height:100%; margin:0 }
+
+body {
+    padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+
+    background:
+        radial-gradient(1000px 1000px at 15% 15%, #0d1b26 0%, transparent 60%),
+        radial-gradient(900px 900px at 85% 25%, #08131d 0%, transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+
+    animation: bgShift 16s ease-in-out infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins', system-ui;
+    color:white;
+    overflow:hidden;
+    overscroll-behavior:none;
+}
+
+@keyframes bgShift {
+    0%,100% { background-position:0% 50%,100% 50%,0% 50% }
+    50% { background-position:100% 50%,0% 50%,100% 50% }
+}
+
+/* === CUORI DI SFONDO === */
+.hearts-bg {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-2;
+}
+
+.floating-heart {
+    position:absolute;
+    font-size:22px;
+    opacity:.4;
+    animation:floatUp linear forwards;
+    filter:drop-shadow(0 6px 14px rgba(127,212,255,.45));
+}
+
+@keyframes floatUp {
+    0%   { transform:translateY(20vh) scale(.6); opacity:0 }
+    10%  { opacity:.4 }
+    100% { transform:translateY(-120vh) scale(1.2); opacity:0 }
+}
+
+/* === CONTENITORE === */
+.container {
+    width:min(900px,92vw);
+    min-height:60vh;
+    padding:32px;
+    border-radius:28px;
+    background:rgba(255,255,255,.06);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow:var(--shadow);
+    text-align:center;
+    position:relative;
+    z-index:1;
+}
+
+.heart-center {
+    height:40vh;
+    min-height:220px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+#heart {
+    font-size:110px;
+    cursor:pointer;
+    filter:drop-shadow(0 6px 20px rgba(127,212,255,.6));
+    transition:transform .25s ease;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.ring {
+    position:absolute;
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    background:radial-gradient(circle,
+        rgba(127,212,255,.45) 0%,
+        rgba(127,212,255,.18) 40%,
+        transparent 70%);
+    filter:blur(10px);
+    animation:pulse 3s ease-in-out infinite;
+    z-index:-1;
+}
+
+@keyframes pulse {
+    0%,100% { transform:scale(1); opacity:.8 }
+    50% { transform:scale(1.1); opacity:1 }
+}
+
+/* Sparkle click */
+.sparkle {
+    position:absolute;
+    font-size:16px;
+    animation:sparkleUp 700ms ease-out forwards;
+    pointer-events:none;
+}
+
+@keyframes sparkleUp {
+    from { transform:scale(.4); opacity:1 }
+    to   { transform:translateY(-140px) scale(1.2); opacity:0 }
+}
+
+/* === CONTENUTO === */
+#content {
+    display:none;
+    animation:fadeIn .8s ease forwards;
+    position:relative;
+    z-index:10;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px) }
+    to   { opacity:1; transform:none }
+}
+
+input[type=range] {
+    width:80%;
+    margin:18px 0;
+    -webkit-appearance:auto;
+    appearance:auto;
+    pointer-events:auto;
+    touch-action:pan-x;
+}
+
+/* === ESPLOSIONE CUORI === */
+.explosion-heart {
+    position:fixed;
+    left:50%;
+    top:50%;
+    font-size:22px;
+    pointer-events:none;
+    z-index:9999;
+    animation:heartExplode 2.8s ease-out forwards;
+}
+
+@keyframes heartExplode {
+    0%   { transform:translate(0,0) scale(.4); opacity:1 }
+    70%  { opacity:1 }
+    100% { transform:translate(var(--x),var(--y)) scale(1.25); opacity:0 }
+}
+
+/* === MOBILE iPHONE === */
+@media (max-width:430px) {
+    .container { padding:22px; min-height:70vh }
+    #heart { font-size:90px }
+    .ring { width:220px; height:220px }
+    input[type=range] { width:100% }
+    .floating-heart { font-size:18px; opacity:.35 }
+    .explosion-heart { font-size:20px }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CUORI DI SFONDO -->
+<div class="hearts-bg" id="hearts-bg"></div>
+
+<div class="container">
+    <div class="heart-center" id="heartCenter">
+        <div class="ring"></div>
+        <div id="heart">🩵</div>
+    </div>
+
+    <div id="content">
+        <p style="font-size:1.3rem">
+            Sara, secondo te…<br>quanto ti amo? 🤗
+        </p>
+
+        <input type="range" min="0" max="100" value="50" id="range">
+        <p id="result">50%</p>
+    </div>
+</div>
+
+<script>
+/* === CUORI DI SFONDO === */
+const bg = document.getElementById("hearts-bg");
+function spawnFloatingHeart() {
+    const h = document.createElement("div");
+    h.className = "floating-heart";
+    h.textContent = "🩵";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.bottom = "-10vh";
+    const dur = 10 + Math.random()*12;
+    h.style.animationDuration = dur+"s";
+    bg.appendChild(h);
+    setTimeout(()=>h.remove(), (dur+1)*1000);
+}
+for(let i=0;i<12;i++) setTimeout(spawnFloatingHeart, i*600);
+setInterval(spawnFloatingHeart, 1400);
+
+/* === INTERAZIONE === */
+let clicks = 0;
+const heart = document.getElementById("heart");
+const heartCenter = document.getElementById("heartCenter");
+const content = document.getElementById("content");
+
+heart.onclick = (e) => {
+    clicks++;
+    heart.style.transform = `scale(${1 + clicks*0.18})`;
+
+    for(let i=0;i<14;i++){
+        const s=document.createElement("div");
+        s.className="sparkle";
+        s.textContent="🩵";
+        s.style.left=e.clientX+"px";
+        s.style.top=e.clientY+"px";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),700);
+    }
+
+    if(clicks>=5){
+        heartCenter.style.display="none";
+        content.style.display="block";
+    }
+};
+
+const range = document.getElementById("range");
+const result = document.getElementById("result");
+
+range.oninput = () => {
+    const v = range.value;
+    if(v < 100) {
+        result.textContent = v + "%? 🤗 ancora di più";
+    } else {
+        result.textContent = "ESATTOOOOOOOOOO… e anche oltre 🩵";
+        explodeHearts();
+    }
+};
+
+function explodeHearts() {
+    for(let i=0;i<80;i++){
+        const h=document.createElement("div");
+        h.className="explosion-heart";
+        h.textContent="🩵";
+        h.style.setProperty("--x",(Math.random()*600-300)+"px");
+        h.style.setProperty("--y",(Math.random()*-350-100)+"px");
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),2800);
+    }
+}
+</script>
+
+</body>
+</html>
